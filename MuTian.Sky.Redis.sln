@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.7.34024.191
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MuTian.Sky.Redis", "MuTian.Sky.Redis.csproj", "{CF9AA291-322A-4FD1-A726-FA9A86151BD0}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CF9AA291-322A-4FD1-A726-FA9A86151BD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CF9AA291-322A-4FD1-A726-FA9A86151BD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CF9AA291-322A-4FD1-A726-FA9A86151BD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CF9AA291-322A-4FD1-A726-FA9A86151BD0}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F1E85E5E-72CC-48C3-B8DF-E5F654D1A540}
+	EndGlobalSection
+EndGlobal
