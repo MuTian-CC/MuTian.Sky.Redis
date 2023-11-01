@@ -17,7 +17,6 @@ namespace MuTian.Sky.Redis
         /// <param name="key">键</param>
         /// <param name="value">值</param>
         /// <param name="expireSecond">过期时间，单位：秒，-1表示不过期</param>
-
         /// <param name="db">库，默认读取配置文件</param>
         /// <returns></returns>
         public bool StringSet(string key, string value, int expireSecond = 600, RedisDBEnum db = RedisDBEnum.Default)

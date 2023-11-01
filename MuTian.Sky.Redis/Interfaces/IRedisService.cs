@@ -34,7 +34,7 @@ namespace MuTian.Sky.Redis.Interfaces
         Task<long> KeyDeleteAsync(List<string> keys, RedisDBEnum db = RedisDBEnum.Default);
         Task<bool> KeyDeleteAsync(string key, RedisDBEnum db = RedisDBEnum.Default);
         bool KeyExists(string key, RedisDBEnum db = RedisDBEnum.Default);
-        bool KeyExpire(string key, int min = 600, RedisDBEnum db = RedisDBEnum.Default);
+        bool KeyExpire(string key, int expireSecond = 600, RedisDBEnum db = RedisDBEnum.Default);
         bool KeyRename(string key, string newKey, RedisDBEnum db = RedisDBEnum.Default);
         Task<bool> KeyRenameAsync(string key, string newKey, RedisDBEnum db = RedisDBEnum.Default);
         T ListGetByIndex<T>(string key, long index, RedisDBEnum db = RedisDBEnum.Default);

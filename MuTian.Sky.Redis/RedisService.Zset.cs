@@ -22,7 +22,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public bool SortedSetAdd<T>(string key, T value, double score, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return Manager.GetDatabase(GetOperationDB(db)).SortedSetAdd(key, ConvertJson(value), score);
         }
 
@@ -93,7 +92,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public long SortedSetLength(string key, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return Manager.GetDatabase(GetOperationDB(db)).SortedSetLength(key);
         }
         #endregion

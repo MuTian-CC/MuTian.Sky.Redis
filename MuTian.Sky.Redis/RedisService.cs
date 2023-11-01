@@ -117,9 +117,6 @@ namespace MuTian.Sky.Redis
             }
             return result;
         }
-
         #endregion
-
-        
     }
 }

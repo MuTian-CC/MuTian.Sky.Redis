@@ -3,7 +3,9 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.7.34024.191
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MuTian.Sky.Redis", "MuTian.Sky.Redis.csproj", "{CF9AA291-322A-4FD1-A726-FA9A86151BD0}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "MuTian.Sky.Redis", "MuTian.Sky.Redis\MuTian.Sky.Redis.csproj", "{5883240D-4A1D-4ABE-9D43-E5557B4D270D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MuTian.Sky.Redis.Test", "MuTian.Sky.Redis.Test\MuTian.Sky.Redis.Test.csproj", "{CFCC306C-6688-47DC-A48F-94C40BAF8085}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,10 +13,14 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{CF9AA291-322A-4FD1-A726-FA9A86151BD0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{CF9AA291-322A-4FD1-A726-FA9A86151BD0}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{CF9AA291-322A-4FD1-A726-FA9A86151BD0}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{CF9AA291-322A-4FD1-A726-FA9A86151BD0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5883240D-4A1D-4ABE-9D43-E5557B4D270D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5883240D-4A1D-4ABE-9D43-E5557B4D270D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5883240D-4A1D-4ABE-9D43-E5557B4D270D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5883240D-4A1D-4ABE-9D43-E5557B4D270D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CFCC306C-6688-47DC-A48F-94C40BAF8085}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CFCC306C-6688-47DC-A48F-94C40BAF8085}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CFCC306C-6688-47DC-A48F-94C40BAF8085}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CFCC306C-6688-47DC-A48F-94C40BAF8085}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

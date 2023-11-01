@@ -21,7 +21,6 @@ namespace MuTian.Sky.Redis
         public List<RedisKey> GetKeys(string pattern, RedisDBEnum db = RedisDBEnum.Default)
         {
             var _server = Manager.GetServer(Manager.GetEndPoints()[0]);//默认一个服务器
-
             var keys = _server.Keys(GetOperationDB(db), pattern: pattern);//StackExchange.Redis 会根据redis版本决定用keys还是  
             return keys.ToList();
         }
@@ -49,21 +48,19 @@ namespace MuTian.Sky.Redis
         /// 设置过期时间
         /// </summary>
         /// <param name="key">键</param>
-        /// <param name="min">过期时间，单位：秒，-1表示不过期</param>
-
+        /// <param name="expireSecond">过期时间，单位：秒，-1表示不过期</param>
         /// <param name="db">库，默认读取配置文件</param>
-        public bool KeyExpire(string key, int min = 600, RedisDBEnum db = RedisDBEnum.Default)
+        public bool KeyExpire(string key, int expireSecond = 600, RedisDBEnum db = RedisDBEnum.Default)
         {
             try
             {
-
-                if (min == -1)
+                if (expireSecond == -1)
                 {
                     return Manager.GetDatabase(GetOperationDB(db)).KeyExpire(key, (TimeSpan?)null);
                 }
                 else
                 {
-                    return Manager.GetDatabase(GetOperationDB(db)).KeyExpire(key, DateTime.Now.AddSeconds(min));
+                    return Manager.GetDatabase(GetOperationDB(db)).KeyExpire(key, DateTime.Now.AddSeconds(expireSecond));
                 }
             }
             catch (Exception)
@@ -130,6 +127,12 @@ namespace MuTian.Sky.Redis
             }
         }
 
+
+
+        #endregion
+
+        #region Key操作 Async 
+
         /// <summary>
         /// 修改键
         /// </summary>
@@ -149,10 +152,6 @@ namespace MuTian.Sky.Redis
                 return false;
             }
         }
-
-        #endregion
-
-        #region Key操作 Async 
         /// <summary>
         /// 删除
         /// </summary>

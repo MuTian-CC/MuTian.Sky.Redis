@@ -1,4 +1,4 @@
 *.nupkg
-/obj
-/bin
+obj/
+bin/
 /.vs

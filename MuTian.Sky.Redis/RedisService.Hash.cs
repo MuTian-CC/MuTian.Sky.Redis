@@ -22,7 +22,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public bool HashSet<T>(string key, string dataKey, T t, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return Manager.GetDatabase(GetOperationDB(db)).HashSet(key, dataKey, ConvertJson(t));
         }
 
@@ -36,7 +35,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public T HashGet<T>(string key, string dataKey, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             string value = Manager.GetDatabase(GetOperationDB(db)).HashGet(key, dataKey);
             return ConvertObj<T>(value);
         }
@@ -51,7 +49,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public List<T> HashGet<T>(string key, RedisValue[] dataKeys, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var value = Manager.GetDatabase(GetOperationDB(db)).HashGet(key, dataKeys);
             return ConvetList<T>(value);
         }

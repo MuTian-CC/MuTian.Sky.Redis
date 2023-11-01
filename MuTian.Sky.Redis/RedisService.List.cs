@@ -22,7 +22,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public List<T> ListRange<T>(string key, long start = 0, long stop = -1, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var value = Manager.GetDatabase(GetOperationDB(db)).ListRange(key, start, stop);
             return ConvetList<T>(value);
         }
@@ -37,7 +36,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public T ListGetByIndex<T>(string key, long index, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var value = Manager.GetDatabase(GetOperationDB(db)).ListGetByIndex(key, index);
             return ConvertObj<T>(value);
         }
@@ -53,7 +51,6 @@ namespace MuTian.Sky.Redis
         /// <param name="db">库，默认读取配置文件</param>
         public void ListSetByIndex<T>(string key, long index, T value, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             Manager.GetDatabase(GetOperationDB(db)).ListSetByIndex(key, index, ConvertJson(value));
         }
 
@@ -84,7 +81,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public long ListInsertAfter<T>(string key, T pivot, T value, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return Manager.GetDatabase(GetOperationDB(db)).ListInsertAfter(key, ConvertJson(pivot), ConvertJson(value));
         }
 
@@ -109,7 +105,6 @@ namespace MuTian.Sky.Redis
         /// <typeparam name="T">类型</typeparam>
         /// <param name="key">键</param>
         /// <param name="value">值</param>
-
         /// <param name="db">库，默认读取配置文件</param>
         public long ListLeftPush<T>(string key, T value, RedisDBEnum db = RedisDBEnum.Default)
         {
@@ -127,7 +122,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public long ListLeftPush<T>(string key, List<T> values, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var redisValues = values.Select(m => (RedisValue)ConvertJson(m)).ToArray();
             return Manager.GetDatabase(GetOperationDB(db)).ListLeftPush(key, redisValues);
         }
@@ -141,7 +135,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public T ListLeftPop<T>(string key, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var value = Manager.GetDatabase(GetOperationDB(db)).ListLeftPop(key);
             return ConvertObj<T>(value);
         }
@@ -155,7 +148,6 @@ namespace MuTian.Sky.Redis
         /// <param name="db">库，默认读取配置文件</param>
         public long ListRightPush<T>(string key, T value, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return Manager.GetDatabase(GetOperationDB(db)).ListRightPush(key, ConvertJson(value));
         }
 
@@ -169,7 +161,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public long ListRightPush<T>(string key, List<T> values, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var redisValues = values.Select(m => (RedisValue)ConvertJson(m)).ToArray();
             return Manager.GetDatabase(GetOperationDB(db)).ListRightPush(key, redisValues);
         }
@@ -183,7 +174,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public T ListRightPop<T>(string key, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var value = Manager.GetDatabase(GetOperationDB(db)).ListRightPop(key);
             return ConvertObj<T>(value);
         }
@@ -192,12 +182,10 @@ namespace MuTian.Sky.Redis
         /// 获取个数
         /// </summary>
         /// <param name="key">键</param>
-
         /// <param name="db">库，默认读取配置文件</param>
         /// <returns></returns>
         public long ListLength(string key, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return Manager.GetDatabase(GetOperationDB(db)).ListLength(key);
         }
         #endregion
@@ -214,7 +202,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public async Task<List<T>> ListRangeAsync<T>(string key, long start = 0, long stop = -1, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var value = await Manager.GetDatabase(GetOperationDB(db)).ListRangeAsync(key, start, stop);
             return ConvetList<T>(value);
         }
@@ -229,7 +216,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public async Task<T> ListGetByIndexAsync<T>(string key, long index, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var value = await Manager.GetDatabase(GetOperationDB(db)).ListGetByIndexAsync(key, index);
             return ConvertObj<T>(value);
         }
@@ -245,7 +231,6 @@ namespace MuTian.Sky.Redis
         /// <param name="db">库，默认读取配置文件</param>
         public async Task ListSetByIndexAsync<T>(string key, long index, T value, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             await Manager.GetDatabase(GetOperationDB(db)).ListSetByIndexAsync(key, index, ConvertJson(value));
         }
 
@@ -260,7 +245,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public async Task<long> ListRemoveAsync<T>(string key, T value, long count = 0, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return await Manager.GetDatabase(GetOperationDB(db)).ListRemoveAsync(key, ConvertJson(value), count);
         }
 
@@ -275,7 +259,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public async Task<long> ListInsertAfterAsync<T>(string key, T pivot, T value, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return await Manager.GetDatabase(GetOperationDB(db)).ListInsertAfterAsync(key, ConvertJson(pivot), ConvertJson(value));
         }
 
@@ -290,7 +273,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public async Task<long> ListInsertBeforeAsync<T>(string key, T pivot, T value, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return await Manager.GetDatabase(GetOperationDB(db)).ListInsertBeforeAsync(key, ConvertJson(pivot), ConvertJson(value));
         }
 
@@ -304,7 +286,6 @@ namespace MuTian.Sky.Redis
         /// <param name="db">库，默认读取配置文件</param>
         public async Task<long> ListLeftPushAsync<T>(string key, T value, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return await Manager.GetDatabase(GetOperationDB(db)).ListLeftPushAsync(key, ConvertJson(value));
         }
 
@@ -318,7 +299,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public async Task<long> ListLeftPushAsync<T>(string key, List<T> values, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var redisValues = values.Select(m => (RedisValue)ConvertJson(m)).ToArray();
             return await Manager.GetDatabase(GetOperationDB(db)).ListLeftPushAsync(key, redisValues);
         }
@@ -332,7 +312,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public async Task<T> ListLeftPopAsync<T>(string key, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var value = await Manager.GetDatabase(GetOperationDB(db)).ListLeftPopAsync(key);
             return ConvertObj<T>(value);
         }
@@ -343,11 +322,9 @@ namespace MuTian.Sky.Redis
         /// <typeparam name="T">类型</typeparam>
         /// <param name="key">键</param>
         /// <param name="value">值</param>
-
         /// <param name="db">库，默认读取配置文件</param>
         public async Task<long> ListRightPushAsync<T>(string key, T value, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return await Manager.GetDatabase(GetOperationDB(db)).ListRightPushAsync(key, ConvertJson(value));
         }
 
@@ -357,12 +334,10 @@ namespace MuTian.Sky.Redis
         /// <typeparam name="T">类型</typeparam>
         /// <param name="key">键</param>
         /// <param name="values">值</param>
-
         /// <param name="db">库，默认读取配置文件</param>
         /// <returns></returns>
         public async Task<long> ListRightPushAsync<T>(string key, List<T> values, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var redisValues = values.Select(m => (RedisValue)ConvertJson(m)).ToArray();
             return await Manager.GetDatabase(GetOperationDB(db)).ListRightPushAsync(key, redisValues);
         }
@@ -376,7 +351,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public async Task<T> ListRightPopAsync<T>(string key, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             var value = await Manager.GetDatabase(GetOperationDB(db)).ListRightPopAsync(key);
             return ConvertObj<T>(value);
         }
@@ -389,7 +363,6 @@ namespace MuTian.Sky.Redis
         /// <returns></returns>
         public async Task<long> ListLengthAsync(string key, RedisDBEnum db = RedisDBEnum.Default)
         {
-
             return await Manager.GetDatabase(GetOperationDB(db)).ListLengthAsync(key);
         }
         #endregion
