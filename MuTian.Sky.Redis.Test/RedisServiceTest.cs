@@ -1,6 +1,7 @@
 ﻿using Autofac;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using MuTian.Sky.Core;
 using MuTian.Sky.Core.Extensions;
 using MuTian.Sky.Redis.Interfaces;
 using StackExchange.Redis;
@@ -24,7 +25,8 @@ namespace MuTian.Sky.Redis.Test
             IConfiguration configuration = cfgBuild.Build();
             ContainerBuilder containerBuilder = new ContainerBuilder();
             containerBuilder.RegisterInstance(configuration).As<IConfiguration>();
-            service.AddAutomaticInjectionModule(containerBuilder);
+            containerBuilder.RegisterModule<MuTianAutomaticInjectionModule>();
+            containerBuilder.RegisterModule<MuTianRedisModule>();
             this.Container = containerBuilder.Build();
             this.RedisService = Container.Resolve<IRedisService>();
         }
@@ -184,6 +186,8 @@ namespace MuTian.Sky.Redis.Test
         public async Task RedisKeyOperate()
         {
             #region sync
+            var listKeys2 = this.RedisService.GetKeys("aa*");
+            listKeys2.ForEach(c => this.RedisService.KeyDelete(c));
             await this.RedisService.StringSetAsync("aa", "123");
             await this.RedisService.StringSetAsync("aa2", "1234");
             await this.RedisService.StringSetAsync("aa3", "12345");

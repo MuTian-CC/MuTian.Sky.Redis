@@ -12,7 +12,7 @@ namespace MuTian.Sky.Redis.Interfaces
     /// <summary>
     /// 封装 Redis 相关操作的方法。
     /// </summary>
-    public interface IRedisService : IDependencySingleton
+    public interface IRedisService 
     {
         List<RedisKey> GetKeys(string pattern, RedisDBEnum db = RedisDBEnum.Default);
         long HashDelete(string key, List<RedisValue> dataKeys, RedisDBEnum db = RedisDBEnum.Default);

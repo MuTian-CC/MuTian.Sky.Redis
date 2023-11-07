@@ -5,20 +5,26 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 
-		<Version>1.0.0</Version>
+		<Version>1.1.0</Version>
 		<Authors>MuTian</Authors>
 		<IsPackable>true</IsPackable>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="MuTian.Sky.Core" Version="1.4.0" />
-		<PackageReference Include="StackExchange.Redis" Version="2.6.96" />
+	  <Compile Remove="Consts\**" />
+	  <Compile Remove="Dtos\**" />
+	  <Compile Remove="Extensions\**" />
+	  <EmbeddedResource Remove="Consts\**" />
+	  <EmbeddedResource Remove="Dtos\**" />
+	  <EmbeddedResource Remove="Extensions\**" />
+	  <None Remove="Consts\**" />
+	  <None Remove="Dtos\**" />
+	  <None Remove="Extensions\**" />
 	</ItemGroup>
 
 	<ItemGroup>
-		<Folder Include="Consts\" />
-		<Folder Include="Dtos\" />
-		<Folder Include="Extensions\" />
+		<PackageReference Include="MuTian.Sky.Core" Version="1.5.0" />
+		<PackageReference Include="StackExchange.Redis" Version="2.7.4" />
 	</ItemGroup>
 
 </Project>
