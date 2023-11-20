@@ -2,7 +2,6 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using MuTian.Sky.Core;
-using MuTian.Sky.Core.Extensions;
 using MuTian.Sky.Redis.Interfaces;
 using StackExchange.Redis;
 using System;
